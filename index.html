@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francisco Elinardo — Técnico em Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       VARIÁVEIS E RESET
+    ============================================= */
+    :root {
+      --bg:       #0a0e17;
+      --bg2:      #0f1520;
+      --card:     #141c2e;
+      --border:   #1e2d47;
+      --cyan:     #00d4ff;
+      --cyan2:    #00a8cc;
+      --green:    #00ffb3;
+      --text:     #e8edf5;
+      --muted:    #7a8aa0;
+      --font-h:   'Syne', sans-serif;
+      --font-b:   'DM Sans', sans-serif;
+      --radius:   14px;
+      --transition: 0.3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-b);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan2); border-radius: 3px; }
+
+    /* =============================================
+       UTILITÁRIOS
+    ============================================= */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-h);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--cyan);
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-h);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    /* =============================================
+       FUNDO — GRID DECORATIVO
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =============================================
+       NAVEGAÇÃO
+    ============================================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    header.scrolled {
+      background: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Hambúrguer */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: rgba(10, 14, 23, 0.97);
+      padding: 24px;
+      gap: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-mobile a:hover { color: var(--cyan); }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Brilho decorativo */
+    #inicio::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 500;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-name {
+      font-family: var(--font-h);
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+
+    .hero-name .highlight {
+      color: var(--cyan);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 2vw, 16px);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #b0bfcc;
+      max-width: 560px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeInUp 0.7s ease 0.3s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #00bbdd;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,212,255,0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeIn 1s ease 1s both;
+    }
+
+    .hero-scroll .arrow {
+      width: 20px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .hero-scroll .arrow::after {
+      content: '';
+      width: 3px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 2px;
+      animation: scrollDot 1.6s ease infinite;
+    }
+
+    @keyframes scrollDot {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(10px); opacity: 0; }
+    }
+
+    /* =============================================
+       SOBRE MIM
+    ============================================= */
+    #sobre {
+      background: var(--bg2);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .sobre-texto p {
+      color: #b0bfcc;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .sobre-texto p:last-child { margin-bottom: 0; }
+
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* =============================================
+       HABILIDADES
+    ============================================= */
+    #habilidades {
+      background: var(--bg);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.04), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,212,255,0.1);
+    }
+
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .skill-name {
+      font-family: var(--font-h);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-level {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* =============================================
+       PROJETOS
+    ============================================= */
+    #projetos {
+      background: var(--bg2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: rgba(0,212,255,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+
+    .project-card:hover::after { transform: scaleX(1); }
+
+    .project-number {
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .project-title {
+      font-family: var(--font-h);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(0,212,255,0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(0,212,255,0.15);
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cyan);
+      background: none;
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-b);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .project-btn:hover {
+      background: rgba(0,212,255,0.08);
+      border-color: var(--cyan);
+    }
+
+    .project-btn svg { transition: transform var(--transition); }
+    .project-btn:hover svg { transform: translateX(3px); }
+
+    /* =============================================
+       APRENDIZADO
+    ============================================= */
+    #aprendizado {
+      background: var(--bg);
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .learning-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all var(--transition);
+    }
+
+    .learning-item:hover {
+      border-color: var(--cyan);
+      transform: translateX(6px);
+    }
+
+    .learning-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(0,255,179,0.5);
+    }
+
+    .learning-text {
+      font-size: 15px;
+      color: #c0cdd8;
+      font-weight: 300;
+    }
+
+    /* =============================================
+       CONTATO
+    ============================================= */
+    #contato {
+      background: var(--bg2);
+    }
+
+    .contato-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contato-inner .section-label { justify-content: center; }
+    .contato-inner .section-title { margin-bottom: 16px; }
+
+    .contato-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 48px;
+    }
+
+    .contato-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+
+    .contato-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .contato-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,212,255,0.1);
+    }
+
+    .contato-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contato-info-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contato-info-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* =============================================
+       RODAPÉ
+    ============================================= */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-name {
+      font-family: var(--font-h);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-name span { color: var(--cyan); }
+
+    .footer-info {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* =============================================
+       BOTÃO VOLTAR AO TOPO
+    ============================================= */
+    #back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--cyan);
+      color: var(--bg);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(0,212,255,0.3);
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #back-to-top:hover {
+      background: #00bbdd;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,212,255,0.4);
+    }
+
+    /* =============================================
+       ANIMAÇÕES DE ENTRADA
+    ============================================= */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================
+       RESPONSIVO
+    ============================================= */
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .hero-name { font-size: clamp(34px, 10vw, 56px); }
+
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-info { text-align: center; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-btns { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       NAVEGAÇÃO
+  ============================================= -->
+  <header id="header">
+    <nav>
+      <a href="#inicio" class="nav-logo">
+        <span>F.</span>Elinardo
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div class="nav-mobile" id="navMobile">
+      <a href="#inicio"      onclick="closeMenu()">Início</a>
+      <a href="#sobre"       onclick="closeMenu()">Sobre mim</a>
+      <a href="#habilidades" onclick="closeMenu()">Habilidades</a>
+      <a href="#projetos"    onclick="closeMenu()">Projetos</a>
+      <a href="#contato"     onclick="closeMenu()">Contato</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =============================================
+         HERO
+    ============================================= -->
+    <section id="inicio">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Estudante · IFCE · Acaraú — CE
+          </div>
+
+          <h1 class="hero-name">
+            Francisco
+            <span class="highlight">Elinardo</span>
+          </h1>
+
+          <p class="hero-sub">Técnico em Informática — 3° Semestre</p>
+
+          <p class="hero-desc">
+            Estou dando meus primeiros passos no mundo da tecnologia e aprendendo a criar soluções com programação, redes e desenvolvimento web. Este é meu primeiro portfólio.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#projetos" class="btn btn-primary">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+              Conheça meus projetos
+            </a>
+            <a href="#contato" class="btn btn-outline">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              Fale comigo
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="arrow"></div>
+        scroll
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOBRE MIM
+    ============================================= -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="sobre-grid">
+
+          <div class="sobre-texto reveal">
+            <span class="section-label">Sobre mim</span>
+            <h2 class="section-title">Quem sou <span>eu</span></h2>
+
+            <p>
+              Meu nome é Francisco Elinardo Nascimento de Souza e sou estudante do curso Técnico em Informática no Instituto Federal do Ceará (IFCE), campus Acaraú, atualmente no 3° semestre.
+            </p>
+            <p>
+              Escolhi a área de informática porque sempre fui curioso com tecnologia e quero entender como as coisas funcionam por dentro. No curso, estou aprendendo desde o básico de hardware e sistemas operacionais até programação, redes e desenvolvimento de sites.
+            </p>
+            <p>
+              Tenho interesse especial em desenvolvimento web e programação. Estou aprendendo HTML, CSS e lógica de programação, e cada projeto que desenvolvo em aula me motiva a continuar evoluindo.
+            </p>
+            <p>
+              Meu objetivo é me qualificar cada vez mais na área de tecnologia, concluir o curso técnico com dedicação e, futuramente, atuar profissionalmente como desenvolvedor ou analista de sistemas.
+            </p>
+          </div>
+
+          <div class="sobre-stats reveal">
+            <div class="stat-card">
+              <span class="stat-icon">🎓</span>
+              <div class="stat-label">Instituição</div>
+              <div class="stat-value">IFCE</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📍</span>
+              <div class="stat-label">Localização</div>
+              <div class="stat-value">Acaraú — CE</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📚</span>
+              <div class="stat-label">Semestre</div>
+              <div class="stat-value">3° semestre</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">💡</span>
+              <div class="stat-label">Interesse</div>
+              <div class="stat-value">Dev Web</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         HABILIDADES
+    ============================================= -->
+    <section id="habilidades" class="section">
+      <div class="container">
+        <span class="section-label reveal">Habilidades</span>
+        <h2 class="section-title reveal">O que estou <span>aprendendo</span></h2>
+
+        <div class="skills-grid">
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🌐</div>
+            <div>
+              <div class="skill-name">HTML</div>
+              <div class="skill-level">Estrutura web</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🎨</div>
+            <div>
+              <div class="skill-name">CSS</div>
+              <div class="skill-level">Estilização</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">⚡</div>
+            <div>
+              <div class="skill-name">JavaScript</div>
+              <div class="skill-level">Básico</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🧠</div>
+            <div>
+              <div class="skill-name">Lógica de Prog.</div>
+              <div class="skill-level">Fundamentos</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">📝</div>
+            <div>
+              <div class="skill-name">Portugol</div>
+              <div class="skill-level">Algoritmos</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🖥️</div>
+            <div>
+              <div class="skill-name">Linux</div>
+              <div class="skill-level">Comandos básicos</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🔗</div>
+            <div>
+              <div class="skill-name">Redes</div>
+              <div class="skill-level">Fundamentos</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🔧</div>
+            <div>
+              <div class="skill-name">Manutenção</div>
+              <div class="skill-level">Hardware / PC</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">💾</div>
+            <div>
+              <div class="skill-name">Sist. Operacionais</div>
+              <div class="skill-level">Windows / Linux</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">📊</div>
+            <div>
+              <div class="skill-name">LibreOffice</div>
+              <div class="skill-level">Pacote de escritório</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🖧</div>
+            <div>
+              <div class="skill-name">Servidores Web</div>
+              <div class="skill-level">Apache / básico</div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">💻</div>
+            <div>
+              <div class="skill-name">Informática Básica</div>
+              <div class="skill-level">Fundamentos gerais</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         PROJETOS
+    ============================================= -->
+    <section id="projetos" class="section">
+      <div class="container">
+        <span class="section-label reveal">Projetos</span>
+        <h2 class="section-title reveal">Atividades e <span>projetos</span></h2>
+
+        <div class="projects-grid">
+
+          <!-- Projeto 1 -->
+          <article class="project-card reveal">
+            <div class="project-number">Projeto 01</div>
+            <h3 class="project-title">Meu Primeiro Site em HTML e CSS</h3>
+            <p class="project-desc">
+              Página simples criada para praticar estrutura HTML, estilos CSS, cores, fontes e organização visual. Foi meu primeiro contato prático com desenvolvimento web.
+            </p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Design Web</span>
+            </div>
+            <a href="#" class="project-btn">
+              Ver detalhes
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="project-card reveal">
+            <div class="project-number">Projeto 02</div>
+            <h3 class="project-title">Algoritmos em Portugol</h3>
+            <p class="project-desc">
+              Exercícios desenvolvidos para praticar lógica de programação: entrada de dados, processamento, estruturas condicionais e saída de informações usando Portugol Studio.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Portugol</span>
+              <span class="tag">Lógica</span>
+              <span class="tag">Algoritmos</span>
+            </div>
+            <a href="#" class="project-btn">
+              Ver detalhes
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="project-card reveal">
+            <div class="project-number">Projeto 03</div>
+            <h3 class="project-title">Configuração de Servidor Web</h3>
+            <p class="project-desc">
+              Atividade prática sobre instalação e configuração de um servidor Apache em ambiente Linux. Aprendi a subir uma aplicação web local e entender o funcionamento de um servidor.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Apache</span>
+              <span class="tag">Redes</span>
+            </div>
+            <a href="#" class="project-btn">
+              Ver detalhes
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         O QUE ESTOU APRENDENDO
+    ============================================= -->
+    <section id="aprendizado" class="section">
+      <div class="container">
+        <span class="section-label reveal">Evolução</span>
+        <h2 class="section-title reveal">Minha <span>jornada</span> no curso</h2>
+
+        <div class="learning-grid">
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Criando minhas primeiras páginas web com HTML e CSS</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Aprendendo lógica de programação com Portugol</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Conhecendo redes de computadores e protocolos de comunicação</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Praticando comandos no terminal Linux</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Dando os primeiros passos com JavaScript</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Desenvolvendo responsabilidade e organização com projetos em aula</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Aprendendo a montar, desmontar e manter computadores</span>
+          </div>
+          <div class="learning-item reveal">
+            <div class="learning-dot"></div>
+            <span class="learning-text">Entendendo como servidores web funcionam na prática</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         CONTATO
+    ============================================= -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="contato-inner">
+          <span class="section-label">Contato</span>
+          <h2 class="section-title">Vamos nos <span>conectar</span></h2>
+          <p class="contato-desc">
+            Estou em processo de aprendizado e aberto a novos desafios na área de tecnologia. Se quiser trocar uma ideia, fique à vontade para entrar em contato.
+          </p>
+
+          <div class="contato-cards">
+
+            <a href="mailto:elinardosouza0@gmail.com" class="contato-card reveal">
+              <div class="contato-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--cyan)" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contato-info-label">E-mail</div>
+                <div class="contato-info-value">elinardosouza0@gmail.com</div>
+              </div>
+            </a>
+
+            <div class="contato-card reveal">
+              <div class="contato-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--cyan)" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contato-info-label">Localização</div>
+                <div class="contato-info-value">Acaraú — CE, Brasil</div>
+              </div>
+            </div>
+
+            <div class="contato-card reveal">
+              <div class="contato-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--cyan)" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contato-info-label">Instituição</div>
+                <div class="contato-info-value">IFCE — Campus Acaraú</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       RODAPÉ
+  ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-name">
+          Francisco <span>Elinardo</span> Nascimento de Souza
+        </div>
+        <div class="footer-info">
+          Curso Técnico em Informática · IFCE · 2025<br>
+          <span style="opacity:.6">Site desenvolvido como atividade prática da disciplina.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão voltar ao topo -->
+  <button id="back-to-top" aria-label="Voltar ao topo">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* --- Menu mobile --- */
+    const toggle   = document.getElementById('navToggle');
+    const mobile   = document.getElementById('navMobile');
+
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      mobile.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      toggle.classList.remove('open');
+      mobile.classList.remove('open');
+    }
+
+    /* --- Header com fundo ao rolar --- */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* --- Highlight do menu ativo --- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    function setActiveLink() {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+
+    /* --- Botão voltar ao topo --- */
+    const backTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* --- Animação de entrada ao rolar (IntersectionObserver) --- */
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Delay escalonado para cards em sequência
+          const siblings = [...entry.target.parentElement.children];
+          const idx = siblings.indexOf(entry.target);
+          const delay = Math.min(idx * 80, 400);
+
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
